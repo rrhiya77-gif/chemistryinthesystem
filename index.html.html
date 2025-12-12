@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAU Engineering Solutions: Sustainable Civil Engineering</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Color Palette */
+        :root {
+            --color-primary: #FFD700; /* Bright Yellow/Gold (Safety & Sun) */
+            --color-secondary: #8B4513; /* Saddle Brown (Earth & Foundation) */
+            --color-text-dark: #333333; /* Dark Grey/Brown for contrast */
+            --color-text-light: #FFFFFF; /* White */
+            --color-accent-brown: #A0522D; /* Sienna/Medium Brown */
+            --color-light-yellow: #FFFACD; /* Lemon Chiffon/Light Yellow */
+        }
+
+        /* Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--color-text-dark);
+            line-height: 1.6;
+            background-color: var(--color-light-yellow); 
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--color-secondary);
+        }
+
+        /* Header/Navigation (Sticky) */
+        header {
+            background-color: var(--color-secondary);
+            color: var(--color-text-light);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        nav a {
+            color: var(--color-text-light);
+            margin-left: 20px;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--color-primary);
+        }
+
+        /* Hero Section (Yellow/Gold Background) */
+        .hero-section {
+            background-color: var(--color-primary);
+            background-image: linear-gradient(135deg, var(--color-primary) 0%, #FFCC33 100%);
+            color: var(--color-text-dark);
+            text-align: center;
+            padding: 120px 5%;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-section h1 {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            color: var(--color-secondary);
+        }
+
+        .hero-section p {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: var(--color-secondary);
+            color: var(--color-text-light);
+            padding: 15px 40px;
+            border-radius: 50px; 
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .cta-button:hover {
+            background-color: var(--color-accent-brown);
+            transform: translateY(-2px);
+        }
+
+        /* Content Sections */
+        .content-section {
+            padding: 60px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .content-section h2 {
+            font-size: 2.5em;
+            color: var(--color-secondary);
+            margin-bottom: 30px;
+            border-bottom: 4px solid var(--color-primary);
+            padding-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .content-section h3 {
+            color: var(--color-accent-brown);
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 1.6em;
+        }
+
+        /* Brown Themed Section */
+        .brown-bg {
+            background-color: var(--color-secondary);
+            color: var(--color-text-light);
+        }
+
+        .brown-bg h2, .brown-bg h3 {
+            color: var(--color-primary);
+            border-color: var(--color-primary);
+        }
+
+        .brown-bg a {
+            color: var(--color-primary);
+        }
+
+        /* Team Grid */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .team-member {
+            background-color: var(--color-text-light);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid var(--color-primary);
+        }
+
+        .team-member h4 {
+            color: var(--color-secondary);
+            margin-bottom: 5px;
+            font-size: 1.2em;
+        }
+
+        .team-member p {
+            font-size: 0.9em;
+            color: var(--color-text-dark);
+        }
+
+        /* Innovation Points */
+        .innovation-point {
+            margin-bottom: 40px;
+            padding: 25px;
+            background-color: rgba(255, 255, 255, 0.15); 
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .innovation-point ul, .innovation-point ol {
+            margin-left: 30px;
+            margin-top: 15px;
+        }
+
+        .innovation-point li {
+            margin-bottom: 8px;
+        }
+
+        /* Impact Grid (Why Better) */
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .impact-box {
+            background-color: var(--color-text-light);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            border-top: 5px solid var(--color-secondary);
+            transition: transform 0.3s;
+        }
+
+        .impact-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .impact-box h3 {
+            color: var(--color-secondary);
+            margin-top: 0;
+            font-size: 1.4em;
+        }
+
+        .impact-box ul {
+            margin-left: 20px;
+            list-style-type: square;
+        }
+
+        .biodegradation-header {
+            text-align: center;
+            color: var(--color-secondary);
+            padding-top: 20px;
+            margin-bottom: 15px;
+            border-top: 2px dashed var(--color-primary);
+            font-size: 1.8em;
+        }
+
+        /* Contact Section Styling */
+        .yellow-bg {
+            background-color: var(--color-primary);
+            color: var(--color-text-dark);
+            text-align: center;
+            padding: 80px 5%;
+        }
+
+        .yellow-bg h2 {
+            color: var(--color-secondary);
+            border-color: var(--color-secondary);
+        }
+
+        .contact-details {
+            margin-top: 30px;
+            font-size: 1.1em;
+        }
+
+        .contact-details p {
+            margin: 8px 0;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--color-secondary);
+            color: var(--color-text-light);
+            text-align: center;
+            padding: 20px 5%;
+            font-size: 0.9em;
+        }
+
+        /* Media Queries for Responsiveness */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav {
+                margin-top: 10px;
+            }
+
+            nav a {
+                display: block;
+                margin: 5px 0;
+            }
+
+            .hero-section h1 {
+                font-size: 2.5em;
+            }
+
+            .hero-section p {
+                font-size: 1.2em;
+            }
+            
+            .team-grid, .impact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">🏗️ HAU Engineering Solutions</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#innovation">Our Innovation</a>
+            <a href="#impact">Sustainability Impact</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+                <h1>Building Safer, Greener Futures.</h1>
+                <p>Introducing Starch-Based Bioplastic Scaffolding Sheets—High Performance Safety, Zero Persistent Waste.</p>
+                <a href="#innovation" class="cta-button">Discover the Innovation</a>
+            </div>
+        </section>
+
+        <section id="about" class="content-section">
+            <h2>About HAU Engineering Solutions</h2>
+            <p>At HAU Engineering Solutions, we are dedicated to advancing the Civil Engineering sector through innovative, safety-focused, and environmentally conscious material science. Our core mission is to replace conventional, polluting construction materials with high-performance, sustainable alternatives. Our flagship project addresses the pervasive issue of non-biodegradable waste on construction sites by redesigning a crucial safety element: the scaffolding sheet.</p>
+
+            <h3>Meet Our Team: The Innovation Engineers</h3>
+            <div class="team-grid">
+                <div class="team-member">
+                    <h4>EDQUIBAN, ANGELA CARMELA CARBUNGCO</h4>
+                    <p><strong>Material Science Lead</strong> | Polymer Chemistry & Bioplastics</p>
+                </div>
+                <div class="team-member">
+                    <h4>FAUSTO, PAULINE GABRIELLE CORDOVA</h4>
+                    <p><strong>Structural Integrity Analyst</strong> | Safety & Load-Bearing Capacity</p>
+                </div>
+                <div class="team-member">
+                    <h4>GUEVARRA, RHIANNA JIMENEZ</h4>
+                    <p><strong>Sustainability & Process Engineer</strong> | Green Manufacturing & Waste Reduction</p>
+                </div>
+                <div class="team-member">
+                    <h4>MANABAT, MARIA ACEY SHANTELLE PEREZ</h4>
+                    <p><strong>Product Design Architect</strong> | Usability & Product Quality</p>
+                </div>
+                <div class="team-member">
+                    <h4>MANALILI, KIO AKIM BUAN</h4>
+                    <p><strong>Project & Cost Management</strong> | Energy Efficiency & Supply Chain</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="innovation" class="content-section brown-bg">
+            <h2>Our Innovation: The Starch-Based Scaffolding Sheet</h2>
+
+            <div class="innovation-point">
+                <h3>The Problem We Solve: Plastic Persistence</h3>
+                <p>Conventional scaffolding sheets are made from non-polar synthetic polymers like Polyethylene (PE) and Polypropylene (PP). This material choice leads to significant construction waste, exacerbating microplastic pollution and contaminating ecosystems for centuries. The original material's structure relies on weak London Dispersion Forces (LDFs).</p>
+            </div>
+
+            <div class="innovation-point">
+                <h3>Our Solution: A Chemical Transformation</h3>
+                <p>We replaced non-polar PE with Starch-Based Bioplastic, sourced from renewable resources like banana peels.</p>
+                <ul>
+                    <li>The primary cohesion force shifts from lower IMF (LDFs) to significantly stronger Hydrogen Bonds (H-Bonds).</li>
+                    <li>Starch molecules (rich in -OH groups) facilitate extensive H-Bonds, providing the necessary cohesive strength and structural integrity.</li>
+                    <li>Glycerol is added as a plasticizer to interfere with the H-Bonds just enough to ensure optimal flexibility and toughness.</li>
+                    <li>A Natural Fiber Scrim is also used to ensure sturdiness, durability, and stiffness.</li>
+                </ul>
+            </div>
+
+            <div class="innovation-point">
+                <h3>Manufacturing and Quality (Chemistry in Action)</h3>
+                <p>Production involves critical phase changes influenced by H-Bonds:</p>
+                <ol>
+                    <li>Gelatinization (Solid-to-Liquid): Starch granules are heated in water, causing them to dissolve and become a moldable gel.</li>
+                    <li>Casting (Liquid-to-Solid): As the material dries, the Hydrogen Bonds reform between starch molecules, transitioning the material to a rigid solid and locking in the strength.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="impact" class="content-section">
+            <h2>Why Are Starch-Based Scaffolding Sheets Better?</h2>
+            
+            <div class="impact-grid">
+                <div class="impact-box">
+                    <h3>1. Environmental Sustainability</h3>
+                    <ul>
+                        <li>Biodegradability: Unlike traditional plastics which can take hundreds of years to decompose, starch-based sheets break down naturally within months.</li>
+                        <li>Renewable Resources: Sourced from agricultural by-products, these sheets decrease dependence on non-renewable fossil fuels.</li>
+                    </ul>
+                </div>
+                <div class="impact-box">
+                    <h3>2. Reduced Pollution</h3>
+                    <ul>
+                        <li>Natural Decomposition: The final products are carbon dioxide, water, and biomass, returning to the soil as harmless organic matter, supporting the environment.</li>
+                        <li>Lower Carbon Footprint: The production of these sheets typically requires less energy compared to conventional plastics.</li>
+                    </ul>
+                </div>
+                <div class="impact-box">
+                    <h3>3. Safety and Performance</h3>
+                    <ul>
+                        <li>Strong and Flexible: The powerful hydrogen bonds provide cohesive strength and flexibility, ensuring safety for construction workers.</li>
+                        <li>Impact Resistance: Despite their natural origin, they are designed to handle the stress and challenges present on construction sites.</li>
+                    </ul>
+                </div>
+                <div class="impact-box">
+                    <h3>4. Circular Economy</h3>
+                    <ul>
+                        <li>Waste Reduction: Utilizing materials like banana peels reduces agricultural waste and encourages the recycling of resources.</li>
+                        <li>Local Economic Support: This approach benefits local farmers by creating a market for surplus agricultural products.</li>
+                    </ul>
+                </div>
+                <div class="impact-box">
+                    <h3>5. Health and Safety Benefits</h3>
+                    <ul>
+                        <li> Non-Toxic: Starch-based materials are generally non-toxic and pose fewer health risks compared to synthetic plastics that may release harmful chemicals over time.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 class="biodegradation-header">The Biodegradation Mechanism: Elimination of Persistence</h3>
+            <p>The starch material's hydrophilic nature allows water to diffuse in, weakening the H-bond network. Microorganisms secrete amylase enzymes that cleave the glycosidic linkages, rapidly breaking the polymer into simple carbohydrates consumed by the microbes, achieving complete biodegradability.</p>
+
+        </section>
+
+        <section id="contact" class="content-section yellow-bg">
+            <h2>Contact Us</h2>
+            <p>Ready to transition your construction site to a greener, safer standard? Get in touch with our team.</p>
+            <div class="contact-details">
+                <p><strong>Email:</strong> Inquiry@HAUEngineeringSolutions.com</p>
+                <p><strong>Phone:</strong> +63 981 474 0943</p>
+                <p><strong>Institution:</strong> Holy Angel University High School Department</p>
+                <p><strong>Year and Section:</strong> 11 - St. Agatha</p>
+              
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 HAU Engineering Solutions. All rights reserved. | Civil Engineering & Sustainability</p>
+    </footer>
+
+</body>
+</html>
